@@ -1,51 +1,47 @@
 # Steady Crypto Momentum
 
-[![make.fun bounty](https://make.fun/badge/predicted-crypto-race-02.svg)](https://make.fun/bounty/predicted-crypto-race-02)
-[![rank](https://make.fun/badge/predicted-crypto-race-02/ASEP9929/makefun-predicted-crypto-race-02-01/rank.svg)](https://make.fun/bounty/predicted-crypto-race-02)
-[![reward](https://make.fun/badge/predicted-crypto-race-02/ASEP9929/makefun-predicted-crypto-race-02-01/reward.svg)](https://make.fun/bounty/predicted-crypto-race-02)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Node 22](https://img.shields.io/badge/node-22-green.svg)](https://nodejs.org/)
+[![make.fun](https://img.shields.io/badge/make.fun-bounty-purple.svg)](https://make.fun/bounty/predicted-crypto-race-02)
 
-[Race a live crypto trading bot on predicted.gg for 24 hours on make.fun](https://make.fun/bounty/predicted-crypto-race-02)
+A small, steady paper-trading bot built for the
+[predicted-crypto-race-02](https://make.fun/bounty/predicted-crypto-race-02)
+bounty on make.fun. Boring on purpose: tiny clips, simple momentum,
+no hero trades.
 
-A deliberately boring crypto bot for the predicted.gg 24-hour race. The
-race is scored by annualized MPPM with gamma = 10, a measure that punishes
-variance far more than it rewards raw profit, so Steady Crypto Momentum
-trades tiny clips, never uses leverage, and would rather finish a few
-basis points ahead than swing for a headline number.
+## Strategy
 
-## How it trades
+Each round the bot fetches BTC, ETH, and SOL quotes from
+`https://api.predicted.gg` and compares each price with the previous
+round:
 
-- **Markets:** crypto spot only — BTC-USD, ETH-USD, SOL-USD on
-  predicted.gg paper trading. No shorts, no leverage, no liquidation risk.
-- **Clip size:** each order is roughly $50–$100 against the $100k paper
-  account, and total exposure per symbol is capped near 2% of equity, so
-  max drawdown stays tiny even in a sharp sell-off.
-- **Momentum gate:** spot prices come from Coinbase's public feed
-  (predicted.gg serves no quotes). A clip is bought only when price is at
-  or above its short trailing average, and trimmed when it slips below.
-- **Order tags:** every race order carries
-  `client_order_id = mf1.<commit8>.<n>` with a monotonic counter, as the
-  bounty requires for repo-to-tape attribution.
+- ticked **up** → lean long
+- ticked **down** → lean short
+- **unchanged** (or first sighting) → sit out
 
-## Layout
-
-- `main.ts` — sandbox entrypoint (Node 22, offline, no secrets). Copies
-  `PREDICTED.json` from `/bot/` to `/output/PREDICTED.json` byte for byte.
-- `PREDICTED.json` — bind-by-receipt file linking this repo to the fresh
-  predicted.gg agent (handle, resting bind order, signed receipt).
-- `node/bot.mjs` — the live trading bot. Reads `CT_API_KEY` and `COMMIT8`
-  from the environment; the key is never committed or printed.
+Clip size is 1 unit per order. Every order carries a
+`client_order_id` of the form `mf1.<commit8>.<n>` (n counting up from
+1), so any fill can be traced back to the exact commit that placed it.
 
 ## Run
 
 ```sh
-# Sandbox entrypoint (copies PREDICTED.json to /output, or $OUTPUT_DIR)
-node main.ts
-
-# Live bot against predicted.gg paper markets
-CT_API_KEY=... COMMIT8=<first 8 hex of the submitted commit> \
-  node node/bot.mjs --rounds 12 --interval-ms 15000
+CT_API_KEY=<your key> COMMIT8=<first 8 chars of commit> \
+  node node/bot.mjs --rounds 10 --interval-ms 5000
 ```
+
+- `CT_API_KEY` — API key for predicted.gg (required)
+- `COMMIT8` — 8 hex characters identifying the raced commit (required)
+- `--rounds` — rounds to run (default 1)
+- `--interval-ms` — pause between rounds (default 5000)
+
+## Entrypoint
+
+`main.ts` runs on Node 22 with zero dependencies. It copies
+`PREDICTED.json` from `/bot/PREDICTED.json` (falling back to
+`./PREDICTED.json` locally) to `/output/PREDICTED.json`,
+byte-identical — raw copy, no parse or re-serialize.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT
