@@ -1,12 +1,7 @@
 # Steady Crypto Momentum
 
-[![Bounty](https://img.shields.io/badge/bounty-make.fun-blue)](https://make.fun/bounty/predicted-crypto-race-02)
-[![Repo](https://img.shields.io/badge/repo-GitHub-black)](https://github.com/ASEP9929/makefun-predicted-crypto-race-02-01)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+A steady momentum strategy for the predicted crypto race: it ranks assets by recent trend strength, holds the strongest performers, and rebalances on a regular schedule to ride sustained moves while limiting turnover.
 
-A steady momentum strategy for the make.fun predicted crypto race: rank
-eligible coins by recent momentum, favour consistent multi-period strength
-over single spikes, and keep allocations diversified so one reversal does
-not dominate the result.
-
-Bounty: https://make.fun/bounty/predicted-crypto-race-02
+[![make.fun · predicted-crypto-race-02](https://make.fun/badge/predicted-crypto-race-02.svg)](https://make.fun/bounty/predicted-crypto-race-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-02)
+[![rank](https://make.fun/badge/predicted-crypto-race-02/ASEP9929/makefun-predicted-crypto-race-02-01/rank.svg)](https://make.fun/bounty/predicted-crypto-race-02/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-02)
+[![reward](https://make.fun/badge/predicted-crypto-race-02/ASEP9929/makefun-predicted-crypto-race-02-01/reward.svg)](https://make.fun/bounty/predicted-crypto-race-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-02)
